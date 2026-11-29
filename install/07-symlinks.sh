@@ -5,7 +5,7 @@ source "$(dirname "$0")/utils.sh"
 print_info "Creating symlinks for dotfiles..."
 
 declare -A TARGETS=(
-  ["$HOME/.config"]="hypr fox-themes kitty fish starship"
+  ["$HOME/.config"]="hypr fox-themes kitty fish starship gtk-3.0 gtk-4.0 dfox"
   ["$HOME"]="git"
 )
 
@@ -98,6 +98,12 @@ if [[ -d "$BIN_SRC" ]]; then
     ln -sfn "$binary" "$dest_path"
     print_success "Linked binary $bin_name -> $dest_path"
   done
+fi
+
+if command -v dconf &>/dev/null && [[ -f "$HOME/.config/dfox/interface.ini" ]]; then
+  print_info "Loading declarative dconf settings..."
+  dbus-run-session -- dconf load / <"$HOME/.config/dfox/interface.ini" &>/dev/null || true
+  print_success "dconf settings loaded."
 fi
 
 print_success "Dotfiles and binaries linking completed successfully."
