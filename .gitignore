@@ -178,20 +178,11 @@ $RECYCLE.BIN/
 # Custom rules (everything added below won't be overriden by 'Generate .gitignore File' if you use 'Update' option)
 
 
-# Archivos temporales de sistema y editores
 .DS_Store
 *.swp
 *.swo
 *~
 .netrwhist
-
-# Diccionarios o temporales de Neovim
-apps/.config/nvim/spell/
-apps/.config/nvim/lua/custom/*
-!apps/.config/nvim/lua/custom/plugins/
-apps/.config/nvim/lua/custom/plugins/*
-!apps/.config/nvim/lua/custom/plugins/example.lua
-apps/.config/nvim/lazy-lock.json
 
 backups/
 logs/
@@ -201,3 +192,11 @@ current_wallpaper
 git-user
 fish_variables
 fish_history
+fox-core/nvim/spell/
+fox-core/nvim/lua/custom/*
+!fox-core/nvim/lua/custom/plugins/
+fox-core/nvim/lua/custom/plugins/*
+!fox-core/nvim/lua/custom/plugins/example.lua
+fox-core/nvim/lazy-lock.json
+fox-core/nvim/lazyvim.json
+
