@@ -5,15 +5,15 @@ source "$(dirname "$0")/utils.sh"
 print_info "Installing essential system packages (with full system upgrade)..."
 retry_command sudo pacman -Syu --needed --noconfirm \
   git base-devel tlp \
-  chromium zen-browser firefox \
+  chromium zen-browser-bin firefox \
   hyprland kitty hypridle brightnessctl playerctl hyprpolkitagent \
   quickshell \
   fish starship \
   awww \
-  yazi ffmpeg 7zip jq poppler resvg imagemagick mpv imv \
+  yazi ffmpeg 7zip jq poppler fd ripgrep fzf zoxide resvg imagemagick mpv imv \
   xdg-desktop-portal xdg-desktop-portal-hyprland xdg-desktop-portal-gtk nwg-look adw-gtk-theme papirus-icon-theme capitaine-cursors \
   qt5-wayland qt6-wayland \
-  gcc make ripgrep fd tree-sitter-cli unzip neovim lazygit \
+  gcc make ripgrep fd tree-sitter-cli unzip neovim lazygit zoxide \
   wl-clipboard grim slurp cliphist libnotify \
   ttf-jetbrains-mono-nerd inter-font \
   xdg-user-dirs udisks2 udiskie xdg-utils \
