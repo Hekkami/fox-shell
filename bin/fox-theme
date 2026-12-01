@@ -12,7 +12,7 @@ get_current_theme() {
   if [ -f "$CURRENT_FILE" ]; then
     cat "$CURRENT_FILE"
   else
-    echo "fox-dark"
+    echo "dark-fox"
   fi
 }
 
@@ -154,7 +154,8 @@ cmd_list_json() {
 
 case "${1:-}" in
 set)
-  cmd_set "${2:-}"
+  shift
+  cmd_set "$@"
   ;;
 get)
   cmd_get
