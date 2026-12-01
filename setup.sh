@@ -97,7 +97,7 @@ if [ -d "$INSTALL_DIR" ]; then
 
       should_install=false
       if is_module_optional "$script_name"; then
-        if prompt_yn "Install $module_desc?" "y"; then
+        if prompt_app_yn "Install $module_desc?" "y"; then
           should_install=true
         fi
       else
@@ -143,7 +143,7 @@ echo " 🎉 Fox Shell $VERSION installation process finished! "
 echo "======================================================"
 
 # --- REBOOT PROMPT (Default: Yes) ---
-if prompt_yn "Would you like to reboot your system now to apply all changes?" "y"; then
+if prompt_app_yn "Would you like to reboot your system now to apply all changes?" "y"; then
   print_info "Rebooting system..."
   sudo reboot
 else
