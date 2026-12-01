@@ -9,6 +9,7 @@
 --
 hl.on("hyprland.start", function()
 	hl.exec_cmd("awww-daemon")
-	hl.exec_cmd("sh -c 'sleep 1 && $HOME/.local/bin/fox-theme set -sw && $HOME/.local/bin/fox-wall set'")
-	hl.exec_cmd("env QML_IMPORT_PATH=$HOME/.config/quickshell quickshell")
+	hl.exec_cmd(
+		"sh -c 'sleep 1 && $HOME/.local/bin/fox-theme set -sw && $HOME/.local/bin/fox-wall set && exec quickshell'"
+	)
 end)
