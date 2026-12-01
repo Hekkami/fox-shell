@@ -10,7 +10,7 @@ get_current_wallpaper() {
   if [ -f "$CURRENT_WALL_FILE" ]; then
     cat "$CURRENT_WALL_FILE"
   else
-    echo "fox-shell-wallpaper.jpg"
+    echo "01-ancient.jpg"
   fi
 }
 
