@@ -18,9 +18,7 @@ cmd_set() {
   local wall_name="${1:-}"
 
   if [ -z "$wall_name" ]; then
-    echo "Error: You must specify a wallpaper name."
-    echo "Usage: fox-wall set <filename_or_path>"
-    exit 1
+    wall_name="$(get_current_wallpaper)"
   fi
 
   local target=""
@@ -69,7 +67,7 @@ list)
   cmd_list
   ;;
 *)
-  echo "Usage: fox-wall {set <filename>|get|list}"
+  echo "Usage: fox-wall {set [filename]|get|list}"
   exit 1
   ;;
 esac
