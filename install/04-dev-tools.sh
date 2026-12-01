@@ -28,6 +28,15 @@ if prompt_app_yn "Do you want to install Mise?" "y"; then
   print_info "Installing Mise via pacman..."
   if retry_command sudo pacman -S --needed --noconfirm mise; then
     print_success "Mise installed successfully via pacman."
+
+    if prompt_app_yn "Do you want to install Node.js LTS via Mise?" "y"; then
+      print_info "Installing Node.js LTS via Mise..."
+      if retry_command mise use -g node@lts; then
+        print_success "Node.js LTS installed successfully."
+      else
+        print_warning "Failed to install Node.js LTS via Mise."
+      fi
+    fi
   else
     print_warning "Failed to install Mise via pacman."
   fi
