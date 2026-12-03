@@ -26,7 +26,7 @@ Scope {
                 id: island
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.top: parent.top
-                width: Math.min(parent.width - 24, 450)
+                width: Math.min(parent.width - 24, 540)
                 implicitHeight: bar.implicitHeight
                 bottomLeftRadius: 12
                 bottomRightRadius: 12
