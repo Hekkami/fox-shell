@@ -1,32 +1,27 @@
 import Quickshell
-import QtQuick
-import QtQuick.Layouts
 import Quickshell.Hyprland
-
+import QtQuick
 import "../Theme"
 
-RowLayout {
-    Repeater {
-        model: Hyprland.workspaces
+Rectangle {
+    id: root
+    readonly property var activeWs: Hyprland.focusedWorkspace
 
-        Rectangle {
-            required property var modelData
-            implicitHeight: 22
-            implicitWidth: modelData.focused ? 60 : 40
-            radius: implicitHeight / 2
+    visible: activeWs !== null
+    implicitHeight: 22
+    implicitWidth: 60
+    radius: implicitHeight / 2
+    color: Theme.colors.primary
 
-            color: modelData.focused ? Theme.colors.primary : Theme.colors.secondary
-            visible: modelData.id > 0
-
-            Text {
-                anchors.centerIn: parent
-                text: modelData.id
-
-                color: modelData.focused ? Theme.colors.primary_fg : Theme.colors.secondary_fg
-                font.pixelSize: Theme.fontSize
-                font.weight: 700
-                font.family: Theme.fontFamily
-            }
+    Text {
+        anchors.centerIn: parent
+        text: root.activeWs ? root.activeWs.id : ""
+        color: Theme.colors.primary_fg
+        font.pixelSize: Theme.fontSize
+        font.weight: 600
+        font.family: Theme.fontFamily
+        font.features: {
+            "tnum": 1
         }
     }
 }
