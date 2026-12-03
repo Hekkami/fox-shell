@@ -19,32 +19,41 @@ Scope {
             }
 
             implicitHeight: 36
+            exclusiveZone: implicitHeight
             color: "transparent"
 
             Rectangle {
-                anchors.centerIn: parent
-                implicitWidth: 700
+                id: island
+                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.top: parent.top
+                width: Math.min(parent.width - 24, 450)
                 implicitHeight: bar.implicitHeight
-                bottomLeftRadius: 8
-                bottomRightRadius: 8
+                bottomLeftRadius: 12
+                bottomRightRadius: 12
 
-                color: Qt.alpha(Theme.colors.background, 0.85)
+                color: Qt.alpha(Theme.colors.background, 0.9)
 
                 RowLayout {
                     anchors.fill: parent
+                    anchors.leftMargin: 24
+                    anchors.rightMargin: 24
                     spacing: 0
 
                     WorkspacesWidget {
-                        Layout.leftMargin: 16
+                        Layout.alignment: Qt.AlignVCenter | Qt.AlignLeft
                     }
 
                     Item {
                         Layout.fillWidth: true
                     }
 
-                    ClockWidget {
-                        Layout.rightMargin: 16
+                    BatteryWidget {
+                        Layout.alignment: Qt.AlignVCenter | Qt.AlignRight
                     }
+                }
+
+                ClockWidget {
+                    anchors.centerIn: parent
                 }
             }
         }
