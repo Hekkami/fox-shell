@@ -9,9 +9,8 @@ Item {
         proc.running = true;
     }
 
-    // TODO: update command once lock screen module is implemented
     function lock() {
-        run("loginctl lock-session");
+        run("qs ipc call lock lock");
     }
     function logout() {
         run("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'");

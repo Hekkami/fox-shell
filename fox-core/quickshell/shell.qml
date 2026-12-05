@@ -4,6 +4,7 @@ import Quickshell.Io
 import "./Bar"
 import "./Launcher"
 import "./PowerMenu"
+import "./LockScreen"
 
 ShellRoot {
     Bar {}
@@ -16,6 +17,10 @@ ShellRoot {
     PowerMenu {
         id: powerMenu
         open: false
+    }
+
+    LockScreen {
+        id: lockScreen
     }
 
     IpcHandler {
@@ -47,6 +52,14 @@ ShellRoot {
 
         function close(): void {
             powerMenu.open = false;
+        }
+    }
+
+    IpcHandler {
+        target: "lock"
+
+        function lock(): void {
+            lockScreen.lock();
         }
     }
 }

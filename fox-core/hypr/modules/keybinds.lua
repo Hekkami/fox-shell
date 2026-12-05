@@ -29,6 +29,7 @@ hl.bind(
 	thirdMod .. " + Q",
 	hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'")
 )
+hl.bind(thirdMod .. " + L", hl.dsp.exec_cmd("qs ipc call lock lock"))
 
 -- Windows managment
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
