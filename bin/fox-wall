@@ -2,15 +2,33 @@
 set -euo pipefail
 
 XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
+
 FOX_DIR="$XDG_CONFIG_HOME/fox-themes"
 WALLPAPERS_DIR="$FOX_DIR/wallpapers"
 CURRENT_WALL_FILE="$FOX_DIR/current_wallpaper"
+
+CACHE_DIR="$XDG_CACHE_HOME/fox-themes"
+BLUR_WALL_FILE="$CACHE_DIR/lock-wallpaper.png"
 
 get_current_wallpaper() {
   if [ -f "$CURRENT_WALL_FILE" ]; then
     cat "$CURRENT_WALL_FILE"
   else
     echo "01-ancient.jpg"
+  fi
+}
+
+generate_blur() {
+  local src="$1"
+  mkdir -p "$CACHE_DIR"
+
+  if command -v magick &>/dev/null; then
+    magick "$src" -blur 0x18 "$BLUR_WALL_FILE"
+  elif command -v ffmpeg &>/dev/null; then
+    ffmpeg -y -loglevel error -i "$src" -vf "boxblur=18:5" "$BLUR_WALL_FILE"
+  else
+    echo "⚠️ Warning: Neither 'magick' nor 'ffmpeg' was detected to generate blurred wallpaper."
   fi
 }
 
@@ -36,6 +54,8 @@ cmd_set() {
     echo "Error: Wallpaper '$wall_name' not found in $WALLPAPERS_DIR"
     exit 1
   fi
+
+  generate_blur "$target"
 
   if command -v awww &>/dev/null; then
     awww img --transition-type random "$target"
