@@ -5,7 +5,7 @@
 -- Set programs that you use
 local terminal = "kitty"
 local fileManager = "dolphin"
-local menu = "hyprlauncher"
+local menu = "qs ipc call launcher toggle"
 local browser = "if command -v zen-browser >/dev/null 2>&1; then zen-browser; else chromium; fi"
 
 ---------------------
@@ -20,7 +20,7 @@ local thirdMod = "SUPER + SHIFT + CTRL"
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
-hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(menu))
+hl.bind("ALT + SPACE", hl.dsp.exec_cmd(menu))
 
 -- System actions
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
