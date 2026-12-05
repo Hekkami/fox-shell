@@ -3,12 +3,18 @@ import Quickshell
 import Quickshell.Io
 import "./Bar"
 import "./Launcher"
+import "./PowerMenu"
 
 ShellRoot {
     Bar {}
 
     Launcher {
         id: appLauncher
+        open: false
+    }
+
+    PowerMenu {
+        id: powerMenu
         open: false
     }
 
@@ -25,6 +31,22 @@ ShellRoot {
 
         function close(): void {
             appLauncher.open = false;
+        }
+    }
+
+    IpcHandler {
+        target: "power"
+
+        function toggle(): void {
+            powerMenu.open = !powerMenu.open;
+        }
+
+        function open(): void {
+            powerMenu.open = true;
+        }
+
+        function close(): void {
+            powerMenu.open = false;
         }
     }
 }

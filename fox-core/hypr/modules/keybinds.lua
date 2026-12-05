@@ -24,6 +24,7 @@ hl.bind("ALT + SPACE", hl.dsp.exec_cmd(menu))
 
 -- System actions
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
+hl.bind(secondMod .. " + Q", hl.dsp.exec_cmd("qs ipc call power toggle"))
 hl.bind(
 	thirdMod .. " + Q",
 	hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'")
