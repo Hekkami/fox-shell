@@ -12,4 +12,5 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd(
 		"sh -c 'sleep 1 && $HOME/.local/bin/fox-theme set -sw && $HOME/.local/bin/fox-wall set && exec quickshell'"
 	)
+	hl.exec_cmd("~/.config/hypr/scripts/start-hypridle.sh")
 end)
