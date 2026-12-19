@@ -5,6 +5,7 @@ import "./Bar"
 import "./Launcher"
 import "./PowerMenu"
 import "./LockScreen"
+import "./Notification"
 
 ShellRoot {
     Bar {}
@@ -21,6 +22,10 @@ ShellRoot {
 
     LockScreen {
         id: lockScreen
+    }
+
+    Notification {
+        id: notifications
     }
 
     IpcHandler {
@@ -60,6 +65,14 @@ ShellRoot {
 
         function lock(): void {
             lockScreen.lock();
+        }
+    }
+
+    IpcHandler {
+        target: "notifications"
+
+        function dismissAll(): void {
+            notifications.dismissAll();
         }
     }
 }
