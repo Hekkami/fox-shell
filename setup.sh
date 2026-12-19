@@ -53,7 +53,7 @@ echo ""
 
 get_module_description() {
   case "$1" in
-  "01-base-packages.sh") echo "Essential system packages (Hyprland, Waybar, Yazi, etc.)" ;;
+  "01-base-packages.sh") echo "Essential system packages (Hyprland, Quickshell, Kitty, Nemo, Yazi, etc.)" ;;
   "02-paru.sh") echo "AUR helper (Paru)" ;;
   "03-sddm-theme.sh") echo "SDDM Display Manager & Silent theme" ;;
   "04-dev-tools.sh") echo "Developer tools (Docker & Mise)" ;;

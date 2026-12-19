@@ -4,7 +4,7 @@
 
 -- Set programs that you use
 local terminal = "kitty"
-local fileManager = "dolphin"
+local fileManager = "nemo"
 local menu = "qs ipc call launcher toggle"
 local browser = "if command -v zen-browser >/dev/null 2>&1; then zen-browser; else chromium; fi"
 
