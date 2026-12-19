@@ -23,13 +23,27 @@ generate_blur() {
   local src="$1"
   mkdir -p "$CACHE_DIR"
 
+  local stamp_file="$BLUR_WALL_FILE.src"
+  local stamp
+  stamp="$src $(stat -c '%s %Y' "$src")"
+
+  if [ -f "$BLUR_WALL_FILE" ] && [ -f "$stamp_file" ] && [ "$(cat "$stamp_file")" = "$stamp" ]; then
+    return 0
+  fi
+
+  local tmp="$CACHE_DIR/.lock-wallpaper.$$.png"
+
   if command -v magick &>/dev/null; then
-    magick "$src" -blur 0x18 "$BLUR_WALL_FILE"
+    magick "$src" -resize 50% -blur 0x9 "$tmp"
   elif command -v ffmpeg &>/dev/null; then
-    ffmpeg -y -loglevel error -i "$src" -vf "boxblur=18:5" "$BLUR_WALL_FILE"
+    ffmpeg -y -loglevel error -i "$src" -vf "scale=iw/2:ih/2,boxblur=9:5" "$tmp"
   else
     echo "⚠️ Warning: Neither 'magick' nor 'ffmpeg' was detected to generate blurred wallpaper."
+    return 0
   fi
+
+  mv -f "$tmp" "$BLUR_WALL_FILE"
+  echo "$stamp" >"$stamp_file"
 }
 
 cmd_set() {
@@ -55,8 +69,6 @@ cmd_set() {
     exit 1
   fi
 
-  generate_blur "$target"
-
   if command -v awww &>/dev/null; then
     awww img --transition-type random "$target"
   elif command -v hyprpaper &>/dev/null; then
@@ -67,6 +79,9 @@ cmd_set() {
   fi
 
   echo "$(basename "$target")" >"$CURRENT_WALL_FILE"
+
+  generate_blur "$target" >/dev/null 2>&1 &
+  disown
 }
 
 cmd_list() {
