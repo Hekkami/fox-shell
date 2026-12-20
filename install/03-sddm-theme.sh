@@ -31,7 +31,7 @@ sudo mkdir -p /etc/sddm.conf.d
 
 if pacman -Qq "$theme_pkg" &>/dev/null; then
   print_info "Linking fox-shell.conf to SDDM system configuration..."
-  sudo ln -sf "$FOX_CORE/sddm/fox-shell.conf" /etc/sddm.conf.d/fox-shell.conf
+  sudo install -Dm644 "$FOX_CORE/sddm/fox-shell.conf" /etc/sddm.conf.d/zz-fox-shell.conf
 else
   print_warning "sddm-silent-theme isn't installed; skipping fox-shell.conf so SDDM falls back to its built-in default theme."
 fi
