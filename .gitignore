@@ -200,3 +200,4 @@ fox-core/nvim/lua/custom/plugins/*
 fox-core/nvim/lazy-lock.json
 fox-core/nvim/lazyvim.json
 
+fox-core/hypr/local.lua
