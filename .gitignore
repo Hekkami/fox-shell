@@ -201,3 +201,6 @@ fox-core/nvim/lazy-lock.json
 fox-core/nvim/lazyvim.json
 
 fox-core/hypr/local.lua
+
+fox-core/gtk-3.0/bookmarks
+fox-core/gtk-3.0/servers
