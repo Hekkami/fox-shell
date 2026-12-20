@@ -77,7 +77,7 @@ cmd_set() {
       shift
       ;;
     -*)
-      echo "Error: Opción desconocida: $1"
+      echo "Error: Unknown option: $1"
       return 1
       ;;
     *)

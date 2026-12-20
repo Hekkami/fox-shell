@@ -66,7 +66,7 @@ Rectangle {
         id: netPopup
         open: netWidget.menuOpen
         onDismissRequested: netWidget.popupDismissed()
-        title: "Red"
+        title: "Network"
         isWifi: true
         hasWifiHardware: netService.hasWifi
         radioEnabled: netService.wifiEnabled
