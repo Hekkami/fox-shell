@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+mode="${1:-}"
+
+grim_args=()
+message=""
+case "$mode" in
+area)
+  region="$(slurp)" || exit 0
+  grim_args=(-g "$region")
+  message="Area copied to clipboard."
+  ;;
+full)
+  message="Full screen copied to clipboard."
+  ;;
+*)
+  echo "usage: fox-screenshot area|full" >&2
+  exit 2
+  ;;
+esac
+
+tmp="$(mktemp --suffix=.png)"
+trap 'rm -f "$tmp"' EXIT
+
+grim "${grim_args[@]}" "$tmp"
+wl-copy --type image/png <"$tmp"
+
+notify-send -a "Fox Shell" -i camera-photo "Screenshot" "$message"
