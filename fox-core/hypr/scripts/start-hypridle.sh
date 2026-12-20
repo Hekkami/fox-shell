@@ -1,9 +1,9 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
-killall -q hypridle
+pkill -x hypridle || true
 
 if ls /sys/class/power_supply/BAT* >/dev/null 2>&1; then
-  hypridle -c "$HOME/.config/hypr/hypridle-laptop.conf" &
+  exec hypridle -c "$HOME/.config/hypr/hypridle-laptop.conf" &
 else
-  hypridle -c "$HOME/.config/hypr/hypridle-desktop.conf" &
+  exec hypridle -c "$HOME/.config/hypr/hypridle-desktop.conf" &
 fi
