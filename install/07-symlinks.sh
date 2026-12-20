@@ -106,4 +106,7 @@ if command -v dconf &>/dev/null && [[ -f "$HOME/.config/dfox/interface.ini" ]]; 
   print_success "dconf settings loaded."
 fi
 
+print_info "Setting Nemo as the default file manager..."
+xdg-mime default nemo.desktop inode/directory || true
+
 print_success "Dotfiles and binaries linking completed successfully."

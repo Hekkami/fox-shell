@@ -11,6 +11,7 @@ retry_command sudo pacman -Syu --needed --noconfirm \
   fish starship \
   awww \
   yazi ffmpeg 7zip jq poppler fd ripgrep fzf zoxide resvg imagemagick mpv imv \
+  nemo nemo-fileroller gvfs tumbler \
   xdg-desktop-portal xdg-desktop-portal-hyprland xdg-desktop-portal-gtk nwg-look adw-gtk-theme papirus-icon-theme capitaine-cursors \
   qt5-wayland qt6-wayland \
   gcc make ripgrep fd tree-sitter-cli unzip neovim lazygit zoxide \
