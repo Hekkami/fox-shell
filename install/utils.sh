@@ -60,7 +60,7 @@ pacman_app_healthy() {
 prompt_app_yn() {
   local prompt_text="$1"
   local default_val="${2:-y}"
-  local yn_suffix="[Y/n]"
+  local yn_suffix="${3:-[Y/n]}"
   local yn
 
   while true; do

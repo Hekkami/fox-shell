@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO_ROOT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
+MIGRATIONS_DIR="$REPO_ROOT/install/migrations"
+STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/fox-shell/migrations"
+
+source "$REPO_ROOT/install/utils.sh"
+
+usage() {
+  cat <<'EOF'
+fox-update: pull the repo and apply what is new, without repeating the whole install.
+
+What it does, in order:
+  1. git pull --ff-only          fetch new commits (skipped with --no-pull)
+  2. install/07-symlinks.sh      create missing symlinks (~/.config/*, ~/.gitconfig and bin/* in ~/.local/bin)
+  3. install/migrations/*.sh     run each migration once (new packages, system settings)
+  4. hyprctl reload              Quickshell reloads on its own
+  5. Suggests a reboot           default answer is "no"
+
+Usage:
+  fox-update              pull and apply everything
+  fox-update --no-pull    skip git pull (useful if you copied files by hand)
+EOF
+}
+
+do_pull=true
+for arg in "$@"; do
+  case "$arg" in
+  --no-pull) do_pull=false ;;
+  -h | --help)
+    usage
+    exit 0
+    ;;
+  *)
+    print_error "Unknown option: $arg (use --help)"
+    exit 2
+    ;;
+  esac
+done
+
+if [ "$do_pull" = true ]; then
+  print_info "Pulling changes from the repository..."
+  old_head="$(git -C "$REPO_ROOT" rev-parse HEAD)"
+  if ! git -C "$REPO_ROOT" pull --ff-only; then
+    print_error "git pull failed. Check 'git status' in $REPO_ROOT (local changes that conflict) and run fox-update again."
+    exit 1
+  fi
+  new_head="$(git -C "$REPO_ROOT" rev-parse HEAD)"
+  if [ "$old_head" = "$new_head" ]; then
+    print_info "Already up to date."
+  else
+    print_success "New changes:"
+    git -C "$REPO_ROOT" log --oneline "$old_head..$new_head"
+  fi
+else
+  print_warning "Skipping git pull (--no-pull)."
+fi
+
+print_info "Checking symlinks (dotfiles and bin/)..."
+bash "$REPO_ROOT/install/07-symlinks.sh"
+
+mkdir -p "$STATE_DIR"
+applied=0
+
+for migration in "$MIGRATIONS_DIR"/*.sh; do
+  [ -f "$migration" ] || continue
+
+  name="$(basename "$migration")"
+  [ -f "$STATE_DIR/$name" ] && continue
+
+  print_info "Applying migration $name..."
+  if bash "$migration"; then
+    touch "$STATE_DIR/$name"
+    applied=$((applied + 1))
+  else
+    print_error "Migration $name failed. Fix the problem and run fox-update again."
+    exit 1
+  fi
+done
+if [ "$applied" -eq 0 ]; then print_info "No pending migrations."; else print_success "$applied migration(s) applied."; fi
+
+if [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ] && command -v hyprctl &>/dev/null; then
+  print_info "Reloading Hyprland..."
+  hyprctl reload &>/dev/null || true
+fi
+
+print_success "Done. Quickshell reloads on its own."
+
+if prompt_app_yn "Reboot now to apply everything? (only needed if the autostart or a service changed)" "n" "[y/N]"; then
+  print_info "Rebooting..."
+  sudo reboot
+else
+  print_info "If the autostart or a service changed, reboot or log out later."
+fi
