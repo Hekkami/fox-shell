@@ -96,3 +96,6 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true 
 -- Screenshots
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("$HOME/.local/bin/fox-screenshot area"))
 hl.bind(secondMod .. " + P", hl.dsp.exec_cmd("$HOME/.local/bin/fox-screenshot full"))
+
+-- Clipboard
+hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("qs ipc call clipboard toggle"))

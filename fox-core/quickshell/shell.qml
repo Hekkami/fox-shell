@@ -6,6 +6,7 @@ import "./Launcher"
 import "./PowerMenu"
 import "./LockScreen"
 import "./Notification"
+import "./Clipboard"
 
 ShellRoot {
     Bar {}
@@ -26,6 +27,11 @@ ShellRoot {
 
     Notification {
         id: notifications
+    }
+
+    Clipboard {
+        id: clipboard
+        open: false
     }
 
     IpcHandler {
@@ -73,6 +79,22 @@ ShellRoot {
 
         function dismissAll(): void {
             notifications.dismissAll();
+        }
+    }
+
+    IpcHandler {
+        target: "clipboard"
+
+        function toggle(): void {
+            clipboard.open = !clipboard.open;
+        }
+
+        function open(): void {
+            clipboard.open = true;
+        }
+
+        function close(): void {
+            clipboard.open = false;
         }
     }
 }
