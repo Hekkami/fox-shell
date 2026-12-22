@@ -7,6 +7,7 @@ import "./PowerMenu"
 import "./LockScreen"
 import "./Notification"
 import "./Clipboard"
+import "./Osd"
 
 ShellRoot {
     Bar {}
@@ -32,6 +33,10 @@ ShellRoot {
     Clipboard {
         id: clipboard
         open: false
+    }
+
+    Osd {
+        id: osd
     }
 
     IpcHandler {
@@ -95,6 +100,14 @@ ShellRoot {
 
         function close(): void {
             clipboard.open = false;
+        }
+    }
+
+    IpcHandler {
+        target: "osd"
+
+        function display(kind: string, value: real, muted: bool): void {
+            osd.show(kind, value, muted);
         }
     }
 }

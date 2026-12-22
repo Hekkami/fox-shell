@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+show() {
+  qs ipc call osd display "$1" "$2" "$3" >/dev/null 2>&1 || true
+}
+
+read_audio() {
+  local out
+  out="$(wpctl get-volume "$1")"
+
+  local level="${out#Volume: }"
+  level="${level%% *}"
+
+  local muted=false
+  [[ "$out" == *MUTED* ]] && muted=true
+
+  echo "$level $muted"
+}
+
+read_brightness() {
+  local percent
+  percent="$(brightnessctl -m | cut -d, -f4)"
+  LC_ALL=C awk -v p="${percent%\%}" 'BEGIN { printf "%.2f", p / 100 }'
+}
+
+kind="${1:-}"
+action="${2:-}"
+
+case "$kind" in
+volume)
+  case "$action" in
+  up) wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+ ;;
+  down) wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- ;;
+  mute) wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle ;;
+  *)
+    echo "uso: fox-osd volume up|down|mute" >&2; exit 2
+    ;;
+  esac
+  read -r level muted < <(read_audio @DEFAULT_AUDIO_SINK@)
+  show volume "$level" "$muted"
+  ;;
+mic)
+  [[ "$action" == mute ]] || {
+    echo "uso: fox-osd mic mute" >&2; exit 2
+  }
+  wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+  read -r level muted < <(read_audio @DEFAULT_AUDIO_SOURCE@)
+  show mic "$level" "$muted"
+  ;;
+brightness)
+  case "$action" in
+  up) brightnessctl -e4 -n2 set 5%+ >/dev/null ;;
+  down) brightnessctl -e4 -n2 set 5%- >/dev/null ;;
+  *)
+    echo "uso: fox-osd brightness up|down" >&2; exit 2
+    ;;
+  esac
+  show brightness "$(read_brightness)" false
+  ;;
+*)
+  echo "uso: fox-osd volume|mic|brightness ..." >&2
+  exit 2
+  ;;
+esac
