@@ -12,16 +12,6 @@ Rectangle {
     signal toggleRequested
     signal popupDismissed
 
-    onMenuOpenChanged: {
-        if (menuOpen) {
-            netService.refresh();
-        }
-    }
-
-    NetworkService {
-        id: netService
-    }
-
     implicitHeight: 24
     implicitWidth: row.implicitWidth + 14
     radius: 12
@@ -34,19 +24,20 @@ Rectangle {
 
         Text {
             text: {
-                if (netService.activeKind === "ethernet")
+                if (NetworkService.activeKind === "ethernet") {
                     return "\uf0ac";
-                if (netService.hasWifi && (netService.activeKind === "wifi" || netService.wifiEnabled))
+                }
+                if (NetworkService.hasWifi && (NetworkService.activeKind === "wifi" || NetworkService.wifiEnabled)) {
                     return "\uf1eb";
+                }
                 return "\uf00d";
             }
             color: {
-                if (netService.activeKind === "ethernet")
+                if (["ethernet", "wifi"].includes(NetworkService.activeKind))
                     return Theme.colors.bright_green;
-                if (netService.activeKind === "wifi")
-                    return Theme.colors.accent;
-                if (netService.hasWifi && netService.wifiEnabled)
+                if (NetworkService.hasWifi && NetworkService.wifiEnabled) {
                     return Theme.colors.bright_foreground;
+                }
                 return Theme.colors.red;
             }
             font.pixelSize: Theme.fontSize
@@ -63,28 +54,29 @@ Rectangle {
     }
 
     DeviceListPopup {
-        id: netPopup
         open: netWidget.menuOpen
-        onDismissRequested: netWidget.popupDismissed()
         title: "Network"
         isWifi: true
-        hasWifiHardware: netService.hasWifi
-        radioEnabled: netService.wifiEnabled
-        busy: netService.busy
-        scanning: netService.scanning
-        errorText: netService.lastError
-        items: netService.wifiNetworks
-        hasEthernet: netService.ethDevice !== ""
-        ethConnected: netService.ethConnected
+        hasWifiHardware: NetworkService.hasWifi
+        radioEnabled: NetworkService.wifiEnabled
+        busy: NetworkService.busy
+        scanning: NetworkService.scanning
+        activeItemId: NetworkService.pendingSsid
+        errorText: NetworkService.lastError
+        items: NetworkService.wifiNetworks
 
-        onToggleRadio: netService.toggleWifiRadio()
-        onToggleEthernet: netService.toggleEthernet()
-        onRefreshList: netService.scanWifi()
+        hasEthernet: NetworkService.ethDevice !== ""
+        ethConnected: NetworkService.ethConnected
+
+        onDismissRequested: netWidget.popupDismissed()
+        onToggleRadio: NetworkService.toggleWifiRadio()
+        onToggleEthernet: NetworkService.toggleEthernet()
+        onRefreshList: NetworkService.scanWifi()
         onItemAction: function (itemId, connected, password) {
-            netService.toggleWifiConnection(itemId, connected, password);
+            NetworkService.toggleWifiConnection(itemId, connected, password);
         }
         onForgetItem: function (itemId) {
-            netService.forgetWifiProfile(itemId);
+            NetworkService.forgetWifiProfile(itemId);
         }
     }
 }
