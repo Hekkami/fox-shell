@@ -18,7 +18,7 @@ retry_command sudo pacman -Syu --needed --noconfirm \
   wl-clipboard grim slurp cliphist libnotify \
   ttf-jetbrains-mono-nerd inter-font \
   xdg-user-dirs udisks2 udiskie xdg-utils \
-  bluez bluez-utils networkmanager
+  bluez networkmanager
 
 print_success "Base packages installed."
 
