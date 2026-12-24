@@ -2,7 +2,7 @@
 set -euo pipefail
 source "$(dirname "$0")/install/utils.sh"
 
-CONFIG_MODULES="hypr fox-themes kitty fish starship gtk-3.0 gtk-4.0 dfox nvim quickshell"
+CONFIG_MODULES="hypr fox-themes kitty fish starship gtk-3.0 gtk-4.0 dfox nvim quickshell fastfetch"
 
 find_backup() {
   local name="$1" dir
