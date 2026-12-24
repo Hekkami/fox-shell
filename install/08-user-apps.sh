@@ -14,7 +14,6 @@ pacman_apps=(
 install_pacman_apps pacman_apps
 
 aur_apps=(
-  "zen-browser-bin:Privacy-focused web browser based on Firefox"
   "feishin:Modern self-hosted music player compatible with Subsonic APIs"
   "spotify:Digital music service providing access to millions of songs"
   "slack-desktop:Channel-based messaging platform for team collaboration"
