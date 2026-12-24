@@ -9,7 +9,7 @@ QtObject {
 
     readonly property var results: {
         const q = root.query.trim().toLowerCase();
-        return root.binds.filter(b => q === "" || b.name.toLowerCase().includes(q) || b.keys.toLowerCase().includes(q));
+        return root.binds.filter(b => q === "" || b.description.toLowerCase().includes(q) || b.keys.toLowerCase().includes(q));
     }
 
     readonly property var keyNames: ({
