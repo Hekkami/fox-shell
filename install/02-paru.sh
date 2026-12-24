@@ -12,6 +12,7 @@ else
   print_info "Paru not available via pacman. Building it from the AUR instead..."
 
   retry_command sudo pacman -S --needed --noconfirm base-devel git
+  command -v cargo &>/dev/null || retry_command sudo pacman -S --needed --noconfirm rust
 
   if retry_command bash -c 'rm -rf /tmp/paru && git clone https://aur.archlinux.org/paru.git /tmp/paru'; then
     trap 'rm -rf /tmp/paru' EXIT
