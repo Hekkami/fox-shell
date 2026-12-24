@@ -77,7 +77,7 @@ Rectangle {
         }
 
         LabelButton {
-            visible: !row.item.paired
+            visible: !row.isWifi && !row.item.paired
             Layout.preferredWidth: 58
             text: row.working ? "…" : "Pair"
             fill: Theme.colors.accent
