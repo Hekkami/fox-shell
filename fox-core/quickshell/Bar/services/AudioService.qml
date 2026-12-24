@@ -37,6 +37,13 @@ Singleton {
         if (!node) {
             return "";
         }
+        const card = node.properties["device.id"];
+        const port = node.properties["device.profile.description"];
+        const sameCard = devices(node.isSink).filter(device => device.properties["device.id"] === card);
+        const sharesCard = card && sameCard.length > 1;
+        if (sharesCard && port) {
+            return port;
+        }
         return node.description || node.nickname || node.name;
     }
 
