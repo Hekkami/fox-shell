@@ -14,16 +14,30 @@ area)
 full)
   message="Full screen copied to clipboard."
   ;;
+file)
+  region="$(slurp)" || exit 0
+  grim_args=(-g "$region")
+  message="Area copied as a file. Paste it in a folder."
+  ;;
 *)
-  echo "usage: fox-screenshot area|full" >&2
+  echo "usage: fox-screenshot area|full|file" >&2
   exit 2
   ;;
 esac
 
-tmp="$(mktemp --suffix=.png)"
-trap 'rm -f "$tmp"' EXIT
+if [[ "$mode" == "file" ]]; then
+  dir="$XDG_RUNTIME_DIR/screenshots"
+  mkdir -p "$dir"
+  file="$dir/screenshot-$(date +%Y-%m-%d_%H-%M-%S).png"
+  grim "${grim_args[@]}" "$file"
+  printf 'copy\nfile://%s' "$file" | wl-copy --type x-special/gnome-copied-files
+  cliphist store <"$file"
+else
+  tmp="$(mktemp --suffix=.png)"
+  trap 'rm -f "$tmp"' EXIT
 
-grim "${grim_args[@]}" "$tmp"
-wl-copy --type image/png <"$tmp"
+  grim "${grim_args[@]}" "$tmp"
+  wl-copy --type image/png <"$tmp"
+fi
 
 notify-send -a "Fox Shell" -i camera-photo "Screenshot" "$message"

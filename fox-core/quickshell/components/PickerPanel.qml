@@ -24,12 +24,17 @@ PanelWindow {
         panel.selectedIndex = index;
     }
 
-    function activateIndex(index) {
+    function activateIndex(index, alternate) {
         if (index < 0 || index >= panel.results.length) {
             return;
         }
         panel.selectedIndex = index;
-        panel.provider.activate(panel.results[index]);
+        const item = panel.results[index];
+        if (alternate && typeof panel.provider.activateAlternate === "function") {
+            panel.provider.activateAlternate(item);
+        } else {
+            panel.provider.activate(item);
+        }
         panel.open = false;
     }
 
@@ -135,8 +140,8 @@ PanelWindow {
                 Keys.onDownPressed: panel.move(1)
                 Keys.onUpPressed: panel.move(-1)
                 Keys.onDeletePressed: panel.removeSelected()
-                Keys.onReturnPressed: panel.activateIndex(panel.selectedIndex)
-                Keys.onEnterPressed: panel.activateIndex(panel.selectedIndex)
+                Keys.onReturnPressed: event => panel.activateIndex(panel.selectedIndex, event.modifiers & Qt.ShiftModifier)
+                Keys.onEnterPressed: event => panel.activateIndex(panel.selectedIndex, event.modifiers & Qt.ShiftModifier)
             }
 
             Item {

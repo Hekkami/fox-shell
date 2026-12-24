@@ -115,6 +115,11 @@ hl.bind(
 	{ description = "Screenshot of an Area" }
 )
 hl.bind(
+	mainMod .. " + CTRL + P",
+	hl.dsp.exec_cmd("$HOME/.local/bin/fox-screenshot file"),
+	{ description = "Screenshot of an Area as a File" }
+)
+hl.bind(
 	secondMod .. " + P",
 	hl.dsp.exec_cmd("$HOME/.local/bin/fox-screenshot full"),
 	{ description = "Screenshot of the Screen" }

@@ -45,13 +45,22 @@ Item {
         run("cliphist decode \"$1\" | wl-copy", entry.id);
     }
 
+    function activateAlternate(entry) {
+        if (!entry.isImage) {
+            activate(entry);
+            return;
+        }
+        const extension = entry.imageInfo.split(" ")[0].replace("jpeg", "jpg");
+        run("dir=\"$XDG_RUNTIME_DIR/screenshots\"; mkdir -p \"$dir\"; file=\"$dir/clipboard-$1.$2\"; " + "cliphist decode \"$1\" >\"$file\" && printf 'copy\\nfile://%s' \"$file\" | wl-copy --type x-special/gnome-copied-files", entry.id, extension);
+    }
+
     function remove(entry) {
         run("printf '%s\\n' \"$1\" | cliphist delete", entry.raw);
         root.entries = root.entries.filter(e => e.id !== entry.id);
     }
 
-    function run(script, arg) {
-        actionProc.command = ["sh", "-c", script, "sh", arg];
+    function run(script, ...args) {
+        actionProc.command = ["sh", "-c", script, "sh", ...args];
         actionProc.running = true;
     }
 

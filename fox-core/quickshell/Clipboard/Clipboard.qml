@@ -9,7 +9,7 @@ PickerPanel {
     provider: ClipboardService {}
     placeholder: "Search clipboard history..."
     emptyText: "Clipboard history is empty"
-    hint: "Enter -> Copy   |   Del -> Remove   |   Esc -> Close"
+    hint: "Enter -> Copy   |   Shift+Enter -> As file   |   Del -> Remove   |   Esc -> Close"
 
     delegate: Component {
 
