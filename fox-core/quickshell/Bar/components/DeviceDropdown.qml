@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import "../../Theme"
+import "../../components"
 
 ColumnLayout {
     id: dropdown
@@ -76,6 +77,9 @@ ColumnLayout {
 
         Flickable {
             id: flick
+            ScrollHint {
+                target: flick
+            }
             anchors {
                 left: parent.left
                 right: parent.right

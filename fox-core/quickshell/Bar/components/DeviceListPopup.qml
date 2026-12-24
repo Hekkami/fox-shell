@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import "../../Theme"
+import "../../components"
 
 PopupPanel {
     id: popup
@@ -162,6 +163,10 @@ PopupPanel {
     }
 
     Flickable {
+        id: listFlick
+        ScrollHint {
+            target: listFlick
+        }
         Layout.fillWidth: true
         Layout.preferredHeight: Math.min(220, listColumn.implicitHeight)
         visible: popup.showRadioControls && popup.radioEnabled && popup.items && popup.items.length > 0

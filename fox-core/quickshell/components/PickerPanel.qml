@@ -150,6 +150,9 @@ PanelWindow {
 
                 ListView {
                     id: resultsList
+                    ScrollHint {
+                        target: resultsList
+                    }
                     anchors.fill: parent
                     clip: true
                     spacing: 4
