@@ -5,7 +5,7 @@ source "$(dirname "$0")/utils.sh"
 print_info "Installing essential system packages (with full system upgrade)..."
 retry_command sudo pacman -Syu --needed --noconfirm \
   git base-devel tlp \
-  chromium zen-browser-bin firefox \
+  chromium firefox \
   hyprland kitty hypridle brightnessctl playerctl hyprpolkitagent \
   quickshell \
   fish starship \
