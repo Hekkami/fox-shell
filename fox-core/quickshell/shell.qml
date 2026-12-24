@@ -8,6 +8,7 @@ import "./LockScreen"
 import "./Notification"
 import "./Clipboard"
 import "./Osd"
+import "./Keybinds"
 
 ShellRoot {
     Bar {}
@@ -37,6 +38,11 @@ ShellRoot {
 
     Osd {
         id: osd
+    }
+
+    Keybinds {
+        id: keybinds
+        open: false
     }
 
     IpcHandler {
@@ -108,6 +114,22 @@ ShellRoot {
 
         function display(kind: string, value: real, muted: bool): void {
             osd.show(kind, value, muted);
+        }
+    }
+
+    IpcHandler {
+        target: "keybinds"
+
+        function toggle(): void {
+            keybinds.open = !keybinds.open;
+        }
+
+        function open(): void {
+            keybinds.open = true;
+        }
+
+        function close(): void {
+            keybinds.open = false;
         }
     }
 }

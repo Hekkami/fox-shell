@@ -17,41 +17,44 @@ local secondMod = "SUPER + SHIFT"
 local thirdMod = "SUPER + SHIFT + CTRL"
 
 -- Exec programs
-hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal))
-hl.bind(mainMod .. " + F", hl.dsp.exec_cmd(fileManager))
-hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
-hl.bind("ALT + SPACE", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal), { description = "Open Terminal" })
+hl.bind(mainMod .. " + F", hl.dsp.exec_cmd(fileManager), { description = "Open File Manager" })
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser), { description = "Open Browser" })
+hl.bind("ALT + SPACE", hl.dsp.exec_cmd(menu), { description = "Open Launcher" })
 
 -- System actions
-hl.bind(mainMod .. " + Q", hl.dsp.window.close())
-hl.bind(secondMod .. " + Q", hl.dsp.exec_cmd("qs ipc call power toggle"))
+hl.bind(mainMod .. " + Q", hl.dsp.window.close(), { description = "Close Window" })
+hl.bind(secondMod .. " + Q", hl.dsp.exec_cmd("qs ipc call power toggle"), { description = "Power Menu" })
 hl.bind(
 	thirdMod .. " + Q",
-	hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'")
+	hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"),
+	{ description = "Log out" }
 )
-hl.bind(thirdMod .. " + L", hl.dsp.exec_cmd("qs ipc call lock lock"))
+hl.bind(thirdMod .. " + L", hl.dsp.exec_cmd("qs ipc call lock lock"), { description = "Lock Screen" })
 
 -- Windows managment
-hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(secondMod .. " + M", hl.dsp.window.fullscreen({ mode = "maximized" }))
+hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }), { description = "Toggle floating window" })
+hl.bind(secondMod .. " + M", hl.dsp.window.fullscreen({ mode = "maximized" }), { description = "Maximize window" })
 
-hl.bind(mainMod .. " + h", hl.dsp.focus({ direction = "left" }))
-hl.bind(mainMod .. " + l", hl.dsp.focus({ direction = "right" }))
-hl.bind(mainMod .. " + k", hl.dsp.focus({ direction = "up" }))
-hl.bind(mainMod .. " + j", hl.dsp.focus({ direction = "down" }))
+hl.bind(mainMod .. " + h", hl.dsp.focus({ direction = "left" }), { description = "Focus Left" })
+hl.bind(mainMod .. " + l", hl.dsp.focus({ direction = "right" }), { description = "Focus Right" })
+hl.bind(mainMod .. " + k", hl.dsp.focus({ direction = "up" }), { description = "Focus Up" })
+hl.bind(mainMod .. " + j", hl.dsp.focus({ direction = "down" }), { description = "Focus Down" })
 
-hl.bind(secondMod .. " + h", hl.dsp.window.move({ direction = "left" }))
-hl.bind(secondMod .. " + l", hl.dsp.window.move({ direction = "right" }))
-hl.bind(secondMod .. " + k", hl.dsp.window.move({ direction = "up" }))
-hl.bind(secondMod .. " + j", hl.dsp.window.move({ direction = "down" }))
+hl.bind(secondMod .. " + h", hl.dsp.window.move({ direction = "left" }), { description = "Move Window Left" })
+hl.bind(secondMod .. " + l", hl.dsp.window.move({ direction = "right" }), { description = "Move Window Right" })
+hl.bind(secondMod .. " + k", hl.dsp.window.move({ direction = "up" }), { description = "Move Window Up" })
+hl.bind(secondMod .. " + j", hl.dsp.window.move({ direction = "down" }), { description = "Move Window Down" })
 -- hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 -- hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
 
 -- Workspaces
 for i = 1, 10 do
 	local key = i % 10 -- 10 maps to key 0
-	hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
-	hl.bind(secondMod .. " + " .. key, hl.dsp.window.move({ workspace = i }))
+	local go = i == 1 and { description = "Go to Workspace 1 to 10" } or {}
+	local send = i == 1 and { description = "Move Window to Workspace 1 to 10" } or {}
+	hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }), go)
+	hl.bind(secondMod .. " + " .. key, hl.dsp.window.move({ workspace = i }), send)
 end
 
 hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
@@ -67,35 +70,54 @@ hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 hl.bind(
 	"XF86AudioRaiseVolume",
 	hl.dsp.exec_cmd("$HOME/.local/bin/fox-osd volume up"),
-	{ locked = true, repeating = true }
+	{ locked = true, repeating = true, description = "Volume Up" }
 )
 hl.bind(
 	"XF86AudioLowerVolume",
 	hl.dsp.exec_cmd("$HOME/.local/bin/fox-osd volume down"),
-	{ locked = true, repeating = true }
+	{ locked = true, repeating = true, description = "Volume Down" }
 )
-hl.bind("XF86AudioMute", hl.dsp.exec_cmd("$HOME/.local/bin/fox-osd volume mute"), { locked = true })
-hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("$HOME/.local/bin/fox-osd mic mute"), { locked = true })
+hl.bind(
+	"XF86AudioMute",
+	hl.dsp.exec_cmd("$HOME/.local/bin/fox-osd volume mute"),
+	{ locked = true, description = "Mute Volume" }
+)
+hl.bind(
+	"XF86AudioMicMute",
+	hl.dsp.exec_cmd("$HOME/.local/bin/fox-osd mic mute"),
+	{ locked = true, description = "Mute Microphone" }
+)
 hl.bind(
 	"XF86MonBrightnessUp",
 	hl.dsp.exec_cmd("$HOME/.local/bin/fox-osd brightness up"),
-	{ locked = true, repeating = true }
+	{ locked = true, repeating = true, description = "Brightness Up" }
 )
 hl.bind(
 	"XF86MonBrightnessDown",
 	hl.dsp.exec_cmd("$HOME/.local/bin/fox-osd brightness down"),
-	{ locked = true, repeating = true }
+	{ locked = true, repeating = true, description = "Brightness Down" }
 )
 
 -- Requires playerctl
-hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
-hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true, description = "Next Track" })
+hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true, description = "Play or Pause" })
+hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true, description = "Play or Pause" })
+hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true, description = "Previous Track" })
 
 -- Screenshots
-hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("$HOME/.local/bin/fox-screenshot area"))
-hl.bind(secondMod .. " + P", hl.dsp.exec_cmd("$HOME/.local/bin/fox-screenshot full"))
+hl.bind(
+	mainMod .. " + P",
+	hl.dsp.exec_cmd("$HOME/.local/bin/fox-screenshot area"),
+	{ description = "Screenshot of an Area" }
+)
+hl.bind(
+	secondMod .. " + P",
+	hl.dsp.exec_cmd("$HOME/.local/bin/fox-screenshot full"),
+	{ description = "Screenshot of the Screen" }
+)
 
 -- Clipboard
-hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("qs ipc call clipboard toggle"))
+hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("qs ipc call clipboard toggle"), { description = "Clipboard History" })
+
+-- Helper
+hl.bind(mainMod .. " + I", hl.dsp.exec_cmd("qs ipc call keybinds toggle"), { description = "Keybinding guide" })
