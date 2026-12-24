@@ -3,7 +3,7 @@
   "logo": {
     "type": "file",
     "source": "~/.config/fastfetch/logo.txt",
-    "color": { "1": "38;2;255;140;66" },
+    "color": { "1": "38;5;16" },
     "padding": { "top": 1, "right": 3 }
   },
   "modules": [
