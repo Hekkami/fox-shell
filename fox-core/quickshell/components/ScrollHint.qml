@@ -12,5 +12,5 @@ Rectangle {
     radius: 2
     height: target.visibleArea.heightRatio * target.height
     visible: target.contentHeight > target.height
-    color: Qt.alpha(Theme.colors.primary, 0.5)
+    color: Qt.alpha(Theme.colors.bright_foreground, 0.5)
 }
