@@ -26,7 +26,7 @@ fi
 
 if prompt_app_yn "Do you want to install Mise?" "y"; then
   print_info "Installing Mise via pacman..."
-  if retry_command sudo pacman -S --needed --noconfirm mise; then
+  if retry_command sudo pacman -S --needed --noconfirm mise libatomic; then
     print_success "Mise installed successfully via pacman."
 
     if prompt_app_yn "Do you want to install Node.js LTS via Mise?" "y"; then
