@@ -8,69 +8,75 @@ source "$REPO_ROOT/install/utils.sh"
 
 usage() {
   cat <<'EOF'
-fox-user: create another account on this machine, ready to install Fox Shell.
-
-It asks for a username, a full name, whether the account gets sudo access and a password.
+fox-user: manage the accounts on this machine.
 
 Usage:
-  fox-user
+  fox-user create    create an account ready to install Fox Shell
+  fox-user --help
+
+create asks for a username, a full name, whether the account gets sudo access and a password.
 EOF
 }
 
+create_user() {
+  local username fullname shell_path group is_admin
+  local -a user_groups=()
+
+  read -rp "Username for the new account: " username
+  if [[ ! "$username" =~ ^[a-z_][a-z0-9_-]*$ ]]; then
+    print_error "Use lowercase letters, numbers, '-' or '_', starting with a letter."
+    return 1
+  fi
+
+  if id "$username" &>/dev/null; then
+    print_error "User '$username' already exists."
+    return 1
+  fi
+
+  read -rp "Full name (optional, press Enter to skip): " fullname
+
+  shell_path="$(command -v fish || echo /bin/bash)"
+
+  for group in video render audio input storage network rfkill lp users; do
+    if getent group "$group" >/dev/null; then
+      user_groups+=("$group")
+    fi
+  done
+
+  is_admin=false
+  if prompt_app_yn "Give this user sudo access? setup.sh needs it to install packages" "n" "[y/N]"; then
+    user_groups+=("wheel")
+    is_admin=true
+  fi
+
+  sudo useradd -m -G "$(
+    IFS=,
+    echo "${user_groups[*]}"
+  )" -s "$shell_path" -c "$fullname" "$username"
+  print_success "User '$username' created."
+
+  print_info "Set a password for '$username':"
+  if ! sudo passwd "$username"; then
+    print_warning "Password not set. Run 'sudo passwd $username' before logging in."
+  fi
+
+  if [ "$is_admin" = true ] && ! sudo grep -rqE '^[[:space:]]*%wheel[[:space:]]+ALL' /etc/sudoers /etc/sudoers.d; then
+    print_warning "The wheel group has no sudo rights yet. Run 'sudo visudo' and uncomment the %wheel line."
+  fi
+
+  print_info "Next: log in as '$username' and run:"
+  echo "  git clone $REPO_URL && cd fox-shell && ./setup.sh"
+}
+
 case "${1:-}" in
-"") ;;
--h | --help)
+create | --create)
+  create_user
+  ;;
+"" | -h | --help)
   usage
-  exit 0
   ;;
 *)
-  print_error "Unknown option: $1 (use --help)"
+  print_error "Unknown command: $1 (use --help)"
   exit 2
   ;;
 esac
-
-read -rp "Username for the new account: " username
-if [[ ! "$username" =~ ^[a-z_][a-z0-9_-]*$ ]]; then
-  print_error "Use lowercase letters, numbers, '-' or '_', starting with a letter."
-  exit 1
-fi
-
-if id "$username" &>/dev/null; then
-  print_error "User '$username' already exists."
-  exit 1
-fi
-
-read -rp "Full name (optional, press Enter to skip): " fullname
-
-shell_path="$(command -v fish || echo /bin/bash)"
-
-user_groups=()
-for group in video render audio input storage network rfkill lp users; do
-  if getent group "$group" >/dev/null; then
-    user_groups+=("$group")
-  fi
-done
-
-is_admin=false
-if prompt_app_yn "Give this user sudo access? setup.sh needs it to install packages" "n" "[y/N]"; then
-  user_groups+=("wheel")
-  is_admin=true
-fi
-
-sudo useradd -m -G "$(
-  IFS=,
-  echo "${user_groups[*]}"
-)" -s "$shell_path" -c "$fullname" "$username"
-print_success "User '$username' created."
-
-print_info "Set a password for '$username':"
-if ! sudo passwd "$username"; then
-  print_warning "Password not set. Run 'sudo passwd $username' before logging in."
-fi
-
-if [ "$is_admin" = true ] && ! sudo grep -rqE '^[[:space:]]*%wheel[[:space:]]+ALL' /etc/sudoers /etc/sudoers.d; then
-  print_warning "The wheel group has no sudo rights yet. Run 'sudo visudo' and uncomment the %wheel line."
-fi
-
-print_info "Next: log in as '$username' and run:"
-echo "  git clone $REPO_URL && cd fox-shell && ./setup.sh"
