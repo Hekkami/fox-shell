@@ -16,7 +16,7 @@ retry_command sudo pacman -Syu --needed --noconfirm \
   qt5-wayland qt6-wayland \
   gcc make ripgrep fd tree-sitter-cli unzip neovim lazygit zoxide \
   wl-clipboard grim slurp cliphist libnotify \
-  ttf-jetbrains-mono-nerd inter-font \
+  ttf-jetbrains-mono-nerd inter-font noto-fonts noto-fonts-emoji noto-fonts-cjk \
   xdg-user-dirs udisks2 udiskie xdg-utils \
   bluez networkmanager \
   fastfetch
