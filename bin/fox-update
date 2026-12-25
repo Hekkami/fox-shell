@@ -51,7 +51,7 @@ if [ "$do_pull" = true ]; then
     print_info "Already up to date."
   else
     print_success "New changes:"
-    git -C "$REPO_ROOT" log --oneline "$old_head..$new_head"
+    git -C "$REPO_ROOT" --no-pager log --oneline "$old_head..$new_head"
   fi
 else
   print_warning "Skipping git pull (--no-pull)."

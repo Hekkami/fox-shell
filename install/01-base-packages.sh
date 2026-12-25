@@ -17,7 +17,7 @@ retry_command sudo pacman -Syu --needed --noconfirm \
   gcc make ripgrep fd tree-sitter-cli unzip neovim lazygit zoxide \
   wl-clipboard grim slurp cliphist libnotify \
   ttf-jetbrains-mono-nerd inter-font noto-fonts noto-fonts-emoji noto-fonts-cjk \
-  xdg-user-dirs udisks2 udiskie xdg-utils \
+  xdg-user-dirs udisks2 udiskie xdg-utils less \
   bluez networkmanager \
   fastfetch
 
