@@ -61,4 +61,4 @@ done
 rm -f "$HOME/.config/fox-shell/shell.initialized"
 
 print_success "Done. Packages, SDDM settings and dconf values were not changed."
-print_info "To undo the SDDM theme: sudo rm /etc/sddm.conf.d/zz-fox-shell.conf /etc/sddm.conf.d/fox-shell.conf"
+print_info "To undo the SDDM theme: sudo rm /etc/sddm.conf.d/zz-fox-shell.conf /etc/sddm.conf.d/fox-shell.conf /etc/X11/xorg.conf.d/90-fox-shell-touchpad.conf"

@@ -36,6 +36,9 @@ else
   print_warning "sddm-silent-theme isn't installed; skipping fox-shell.conf so SDDM falls back to its built-in default theme."
 fi
 
+print_info "Enabling tap to click on the login screen..."
+sudo install -Dm644 "$FOX_CORE/sddm/90-touchpad.conf" /etc/X11/xorg.conf.d/90-fox-shell-touchpad.conf
+
 print_info "Enabling SDDM service..."
 sudo systemctl enable --force sddm.service
 print_success "SDDM configured and enabled."
